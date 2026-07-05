@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Li Ziyan — Academic CV for PhD Application">
+<title>Li Ziyan — Academic CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ===== CSS Variables ===== */
+:root {
+  --bg-start: #fefdfb;
+  --bg-mid: #f8f5f0;
+  --surface: #ffffff;
+  --surface-hover: #fdfcfa;
+  --text: #1a1a1a;
+  --text-secondary: #525252;
+  --text-muted: #808080;
+  --accent: #1a365d;
+  --accent-light: #2b4f7e;
+  --accent-glow: rgba(26, 54, 93, 0.1);
+  --accent-strong: rgba(26, 54, 93, 0.18);
+  --gold: #b8860b;
+  --gold-light: rgba(184, 134, 11, 0.1);
+  --warm: rgba(200, 160, 100, 0.06);
+  --border: #e6e3dd;
+  --border-hover: #c4bfb4;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 8px 30px rgba(0,0,0,0.06);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.09);
+  --shadow-xl: 0 28px 80px rgba(0,0,0,0.12);
+  --shadow-glow: 0 8px 32px rgba(26, 54, 93, 0.14);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --max-width: 920px;
+  --nav-height: 68px;
+  --ease-smooth: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 5%, rgba(26, 54, 93, 0.04) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 85% 30%, rgba(184, 134, 11, 0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 80%, rgba(26, 54, 93, 0.03) 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg-start) 0%, var(--bg-mid) 50%, #f2efe8 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 10% 22%, rgba(26, 54, 93, 0.06) 0%, transparent 38%),
+    radial-gradient(circle at 90% 12%, rgba(184, 134, 11, 0.05) 0%, transparent 32%),
+    radial-gradient(circle at 72% 68%, rgba(26, 54, 93, 0.04) 0%, transparent 42%),
+    radial-gradient(circle at 18% 78%, rgba(200, 160, 100, 0.04) 0%, transparent 35%);
+  animation: bgShift 22s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-1.5%, -0.8%) scale(1.04); }
+}
+
+/* ===== Typography ===== */
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.3;
+  position: relative;
+  z-index: 1;
+}
+
+h2 {
+  font-size: 2.4rem;
+  margin-bottom: 2.4rem;
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 56px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light) 60%, transparent);
+  border-radius: 2px;
+}
+
+.section-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 0.2rem;
+  opacity: 0.65;
+}
+
+a { color: var(--accent-light); text-decoration: none; transition: color 0.25s; }
+a:hover { color: var(--accent); }
+
+/* ===== Nav ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  background: rgba(254, 253, 251, 0.82);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2rem;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+nav a { color: var(--text-secondary); position: relative; padding: 6px 2px; transition: color 0.25s; }
+nav a::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: 1px;
+  transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+nav a:hover { color: var(--accent); }
+nav a:hover::after, nav a.active::after { width: 100%; }
+nav a.active { color: var(--accent); font-weight: 600; }
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-height) + 3rem) 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(26, 54, 93, 0.09) 0%, transparent 50%),
+    radial-gradient(circle at 75% 50%, rgba(184, 134, 11, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(26, 54, 93, 0.04) 0%, transparent 40%);
+  animation: heroBreath 10s ease-in-out infinite alternate;
+  pointer-events: none; z-index: 0;
+}
+@keyframes heroBreath {
+  0%   { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 1;   transform: scale(1.06); }
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; max-width: 720px;
+}
+
+.hero-photo {
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--surface);
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.08),
+    0 0 0 8px rgba(26, 54, 93, 0.08);
+  margin-bottom: 2.2rem;
+  transition: all var(--ease-smooth);
+  background: #d1d5db;
+}
+.hero-photo:hover {
+  transform: scale(1.04);
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.14),
+    0 0 0 14px rgba(26, 54, 93, 0.12);
+}
+
+.hero-name {
+  font-size: 3.8rem; font-weight: 700;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--accent) 0%, #3d6fa8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeInUp 0.9s ease both;
+  letter-spacing: -0.02em;
+}
+.hero-subtitle {
+  font-size: 1.35rem; color: var(--text-secondary);
+  font-weight: 400; margin-bottom: 0.3rem;
+  animation: fadeInUp 0.9s 0.12s ease both;
+}
+.hero-affiliation {
+  font-size: 1.08rem; color: var(--text-muted);
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.9s 0.24s ease both;
+}
+.hero-links {
+  display: flex; gap: 1rem;
+  justify-content: center; flex-wrap: wrap;
+  animation: fadeInUp 0.9s 0.36s ease both;
+}
+.hero-links a {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.96rem; font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(4px);
+  transition: all var(--ease-smooth);
+}
+.hero-links a:hover {
+  border-color: var(--accent); color: var(--accent);
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 6px 24px rgba(26, 54, 93, 0.12);
+  transform: translateY(-3px);
+}
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-muted); font-size: 0.84rem;
+  animation: bounce 2s ease infinite;
+  cursor: default; z-index: 2;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ===== Sections ===== */
+section {
+  max-width: var(--max-width);
+  margin: 0 auto; padding: 6rem 2rem;
+  position: relative; z-index: 1;
+}
+
+/* ===== About ===== */
+.about-text {
+  font-size: 1.18rem; color: var(--text-secondary);
+  max-width: 700px; line-height: 1.85;
+}
+.about-text strong { color: var(--text); font-weight: 600; }
+
+/* ===== Research Interests ===== */
+.interests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.4rem;
+}
+.interest-card {
+  background: linear-gradient(145deg, var(--surface) 0%, var(--surface-hover) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.8rem;
+  transition: all var(--ease-smooth);
+  position: relative; overflow: hidden; cursor: default;
+}
+.interest-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light), transparent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.interest-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(26, 54, 93, 0.04) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.interest-card:hover::before { transform: scaleX(1); }
+.interest-card:hover::after  { opacity: 1; }
+.interest-card:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-8px);
+  border-color: var(--border-hover);
+}
+.interest-card .icon {
+  font-size: 1.7rem; margin-bottom: 1rem;
+  transition: all var(--ease-smooth);
+  position: relative; z-index: 1;
+}
+.interest-card .icon i {
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.interest-card:hover .icon { transform: scale(1.18) translateY(-3px); }
+.interest-card h3 { font-size: 1.18rem; margin-bottom: 0.5rem; position: relative; z-index: 1; }
+.interest-card p { font-size: 0.98rem; color: var(--text-muted); line-height: 1.65; position: relative; z-index: 1; }
+
+/* ===== Timeline ===== */
+.timeline {
+  position: relative; padding-left: 2.5rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute; left: 0; top: 0.6rem; bottom: 0.6rem;
+  width: 2px;
+  background: linear-gradient(180deg,
+    var(--accent-light) 0%, var(--border) 35%,
+    var(--border) 65%, rgba(26, 54, 93, 0.3) 100%);
+  border-radius: 1px;
+}
+.timeline-item {
+  position: relative;
+  padding: 1rem 1.4rem 2.2rem 1.4rem;
+  margin-left: -1.4rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--ease-smooth);
+}
+.timeline-item:last-child { padding-bottom: 1rem; }
+.timeline-item::before {
+  content: '';
+  position: absolute; left: -2.5rem; top: 1.2rem;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2.5px solid var(--accent);
+  transition: all var(--ease-smooth);
+  z-index: 2;
+}
+.timeline-item:hover { background: rgba(26, 54, 93, 0.025); }
+.timeline-item:hover::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 10px var(--accent-glow);
+  transform: scale(1.15);
+}
+.timeline-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem; color: var(--accent-light);
+  font-weight: 500; margin-bottom: 0.3rem; letter-spacing: 0.02em;
+}
+.timeline-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.32rem; font-weight: 600; margin-bottom: 0.2rem;
+}
+.timeline-subtitle {
+  font-size: 1.02rem; color: var(--text-secondary);
+  margin-bottom: 0.6rem; font-weight: 500;
+}
+.timeline-detail { font-size: 0.98rem; color: var(--text-muted); line-height: 1.7; }
+.timeline-detail ul { list-style: none; padding: 0; }
+.timeline-detail ul li {
+  padding: 3px 0 3px 1.4rem; position: relative;
+}
+.timeline-detail ul li::before {
+  content: '';
+  position: absolute; left: 0; top: 12px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent-light); opacity: 0.3;
+}
+
+/* ===== Publications ===== */
+.pub-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid transparent;
+  border-radius: var(--radius);
+  padding: 1.6rem 2rem; margin-bottom: 1.1rem;
+  transition: all var(--ease-smooth);
+  position: relative;
+}
+.pub-item::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(26, 54, 93, 0.03) 0%, transparent 50%);
+  opacity: 0; transition: opacity 0.4s;
+  pointer-events: none;
+}
+.pub-item:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateX(12px);
+  border-left-color: var(--accent);
+  border-color: var(--border-hover);
+}
+.pub-item:hover::after { opacity: 1; }
+.pub-authors { font-size: 0.98rem; color: var(--text-secondary); }
+.pub-authors .me {
+  font-weight: 700; color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent-light);
+}
+.pub-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.22rem; font-weight: 600;
+  margin: 0.4rem 0; color: var(--text);
+}
+.pub-venue { font-size: 0.92rem; color: var(--text-muted); font-style: italic; }
+.pub-links { margin-top: 0.8rem; display: flex; gap: 1.2rem; }
+.pub-links a {
+  font-size: 0.9rem; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 50px;
+  transition: all 0.25s;
+}
+.pub-links a:hover { background: var(--accent-glow); }
+
+/* ===== Projects ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.8rem;
+}
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all var(--ease-smooth);
+}
+.project-card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-10px);
+  border-color: var(--border-hover);
+}
+.project-card img {
+  width: 100%; height: 200px;
+  object-fit: cover; display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background: #e5e7eb;
+}
+.project-card:hover img { transform: scale(1.06); }
+.project-card-body { padding: 1.5rem 1.6rem 1.6rem; }
+.project-card-body h3 { font-size: 1.18rem; margin-bottom: 0.5rem; }
+.project-card-body p { font-size: 0.96rem; color: var(--text-muted); line-height: 1.7; }
+.project-tags {
+  display: flex; flex-wrap: wrap; gap: 7px; margin-top: 1.1rem;
+}
+.project-tags span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem; padding: 5px 12px;
+  background: linear-gradient(135deg, rgba(26, 54, 93, 0.06), rgba(26, 54, 93, 0.03));
+  color: var(--accent-light);
+  border-radius: 6px;
+  border: 1px solid rgba(26, 54, 93, 0.08);
+}
+
+/* ===== Awards ===== */
+.awards-list { display: grid; gap: 0.9rem; }
+.award-item {
+  display: flex; align-items: baseline; gap: 1.4rem;
+  padding: 1.2rem 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: all var(--ease-smooth);
+  position: relative; overflow: hidden;
+}
+.award-item::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, transparent 40%, rgba(184, 134, 11, 0.06) 100%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.award-item:hover::before { opacity: 1; }
+.award-item:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+  transform: translateX(6px) translateY(-3px);
+}
+.award-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem; color: var(--accent-light);
+  white-space: nowrap; font-weight: 600;
+  transition: color 0.3s; position: relative; z-index: 1;
+}
+.award-item:hover .award-date { color: var(--gold); }
+.award-name { font-weight: 600; font-size: 1.08rem; position: relative; z-index: 1; }
+.award-from { font-size: 0.9rem; color: var(--text-muted); position: relative; z-index: 1; }
+
+/* ===== Skills ===== */
+.skills-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.4rem;
+}
+.skill-group h3 { font-size: 1.12rem; margin-bottom: 1.1rem; color: var(--accent); }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.skill-tag {
+  padding: 9px 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.94rem; font-weight: 500;
+  color: var(--text-secondary);
+  transition: all var(--ease-smooth);
+  cursor: default;
+}
+.skill-tag:hover {
+  border-color: var(--accent); color: var(--accent);
+  background: rgba(26, 54, 93, 0.04);
+  box-shadow: 0 4px 18px rgba(26, 54, 93, 0.1);
+  transform: translateY(-4px) scale(1.04);
+}
+
+/* ===== Contact ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.1rem;
+}
+.contact-item {
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 1.3rem 1.6rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  transition: all var(--ease-smooth);
+  position: relative; overflow: hidden;
+}
+.contact-item::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(26, 54, 93, 0.03) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.35s;
+}
+.contact-item:hover::before { opacity: 1; }
+.contact-item:hover {
+  box-shadow: var(--shadow-glow);
+  border-color: var(--accent);
+  transform: translateY(-6px);
+}
+.contact-item i {
+  font-size: 1.35rem; width: 26px; text-align: center;
+  transition: all var(--ease-smooth);
+  position: relative; z-index: 1;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.contact-item:hover i { transform: scale(1.18); }
+.contact-item span { font-size: 0.98rem; position: relative; z-index: 1; }
+
+/* ===== Footer ===== */
+footer {
+  text-align: center; padding: 3.5rem 2rem;
+  color: var(--text-muted); font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+
+/* ===== Photo placeholder text ===== */
+.photo-placeholder-text {
+  display: flex; align-items: center; justify-content: center;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  border: 5px solid var(--surface);
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.08),
+    0 0 0 8px rgba(26, 54, 93, 0.08);
+  margin: 0 auto 2.2rem;
+  background: linear-gradient(135deg, #e8e6e1 0%, #ddd9d2 100%);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--ease-smooth);
+}
+.photo-placeholder-text:hover {
+  transform: scale(1.04);
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.14),
+    0 0 0 14px rgba(26, 54, 93, 0.12);
+}
+
+/* ===== Animations ===== */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  nav {
+    gap: 1.2rem; font-size: 0.82rem;
+    overflow-x: auto; padding: 0 1rem;
+    justify-content: flex-start;
+  }
+  .hero-name { font-size: 2.6rem; }
+  .hero-subtitle { font-size: 1.15rem; }
+  .hero-affiliation { font-size: 0.95rem; }
+  .photo-placeholder-text,
+  .hero-photo { width: 120px; height: 120px; }
+  h2 { font-size: 1.9rem; }
+  section { padding: 3.5rem 1.5rem; }
+  .timeline { padding-left: 2rem; }
+  .timeline-item { padding-left: 1rem; margin-left: -1rem; }
+  .timeline-item::before { left: -2rem; width: 12px; height: 12px; }
+  .interests-grid, .projects-grid, .skills-section { grid-template-columns: 1fr; }
+  .pub-item { padding: 1.3rem 1.4rem; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  nav { gap: 0.9rem; font-size: 0.76rem; }
+  .hero-name { font-size: 2.2rem; }
+}
+
+/* ===== Print ===== */
+@media print {
+  nav, .hero-scroll, footer { display: none; }
+  body { font-size: 11pt; background: white; }
+  body::before { display: none; }
+  section { padding: 1.5rem 0; max-width: 100%; }
+  .hero { min-height: auto; padding: 1rem 0; }
+  .photo-placeholder-text,
+  .hero-photo { width: 90px; height: 90px; }
+  .animate-on-scroll { opacity: 1 !important; transform: none !important; }
+  .interest-card, .pub-item, .project-card, .award-item {
+    box-shadow: none; break-inside: avoid; page-break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="nav">
+  <a href="#home" class="active">Home</a>
+  <a href="#about">About</a>
+  <a href="#research">Research</a>
+  <a href="#education">Education</a>
+  <a href="#publications">Publications</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#awards">Awards</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <!--
+    ╔══════════════════════════════════════════╗
+    ║  ★★★  PUT YOUR PHOTO HERE  ★★★          ║
+    ║                                          ║
+    ║  1. Save your photo as "photo.jpg"       ║
+    ║  2. Put it in this folder:               ║
+    ║     C:\Users\Lenovo\cv-website\          ║
+    ║  3. Change the <div> below to:            ║
+    ║     <img src="photo.jpg" ...>            ║
+    ║  The placeholder will auto-hide.          ║
+    ╚══════════════════════════════════════════╝
+    -->
+    <!-- Replace this div with: <img src="photo.jpg" alt="Li Ziyan" class="hero-photo" onerror="..."> -->
+    <img src="photo.jpg" alt="Li Ziyan" class="hero-photo">
+
+    <h1 class="hero-name">Li Ziyan</h1>
+    <p class="hero-subtitle">Prospective PhD Researcher</p>
+    <p class="hero-affiliation">MSc Environmental Engineering · Imperial College London<br>
+BEng Environmental Engineering · University of Reading First Class Honours &amp NUIST; </p>
+
+    <div class="hero-links">
+      <a href="mailto:liziyan_env@163.com"><i class="fa-solid fa-envelope"></i> Email</a>
+    <a href="tel:+8615152298005">
+  <i class="fa-solid fa-phone"></i> +86 151-5229-8005
+</a>
+     <a href="CV.pdf" download>
+  <i class="fa-solid fa-file-pdf"></i> Download CV (PDF)
+</a>
+    </div>
+  </div>
+  <div class="hero-scroll">scroll down ↓</div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <span class="section-label">01 / About</span>
+  <h2>About Me</h2>
+  <div class="about-text animate-on-scroll">
+    <!-- EDIT YOUR BIO HERE — this is a draft based on your CV, feel free to rewrite -->
+    <p>
+       I have completed my undergraduate studies in <strong>Environmental Engineering</strong>, with systematic training in environmental chemistry, air, water and soil pollution control, as well as environmental data analysis. Through multiple research projects and applied studies, I have accumulated solid research experience, with related work published in international journals. I graduated with <strong>First Class Honours</strong> from the <strong>University of Reading</strong>, and was also awarded the <strong>National Scholarship</strong> by Nanjing University of Information Science & Technology (<strong>NUIST</strong>).
+    </p>
+    <br>
+    <p>
+      Through my research experience, I have developed a strong interest in understanding environmental processes and applying quantitative approaches to environmental problems, while actively exploring areas including pollution control, environmental materials, and data-driven analysis. I am about to commence the MSc in Environmental Engineering at <strong>Imperial College London</strong>, where I aim to further strengthen my theoretical and methodological foundation in preparation for PhD research.
+    </p>
+  </div>
+</section>
+
+<!-- ===== RESEARCH INTERESTS ===== -->
+<section id="research">
+  <span class="section-label">02 / Research</span>
+  <h2>Research Interests</h2>
+  <div class="interests-grid">
+    <!-- EDIT each card: change icon, title, description as you like -->
+    <div class="interest-card animate-on-scroll" style="--i:0">
+      <div class="icon"><i class="fa-solid fa-microscope"></i></div>
+      <h3>Environmental Contaminants and Remediation</h3>
+      <p>Fate and transport of emerging contaminants in soil–water systems; pollutant–material interactions and adsorption mechanisms; remediation and stabilization of contaminated soils, sludges, and residues.</p>
+    </div>
+    <div class="interest-card animate-on-scroll" style="--i:1">
+      <div class="icon"><i class="fa-solid fa-droplet"></i></div>
+      <h3>Carbon Cycle and Environmental Biogeochemistry</h3>
+      <p>Carbon cycling in terrestrial, urban, and aquatic systems; soil carbon sequestration and mineral-associated carbon; biogeochemical feedbacks under extreme events.</p>
+    </div>
+    <div class="interest-card animate-on-scroll" style="--i:2">
+      <div class="icon"><i class="fa-solid fa-satellite"></i></div>
+      <h3>Environmental Modelling and Data-Driven Analysis</h3>
+      <p>Process-based and data-driven modelling of environmental systems, integrating GIS, remote sensing, and machine learning for pollution assessment, carbon accounting, and quality analysis.</p>
+    </div>
+    </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section id="education">
+  <span class="section-label">03 / Education</span>
+  <h2>Education</h2>
+  <div class="timeline">
+    <!-- EDIT your education details here -->
+    <div class="timeline-item animate-on-scroll">
+      <div class="timeline-date">Sept 2026 – Present</div>
+      <div class="timeline-title">MSc Environmental Engineering</div>
+      <div class="timeline-subtitle">Imperial College London (UK)</div>
+      <div class="timeline-detail">
+        <ul>
+          <li>Expected completion: <strong>Aug 2027</strong></li>
+          <li>Key coursework: Chemistry and Microbiology for Environmental Engineering, Computational and Statistical Tools for Environmental Analytics,  Contaminated Land and Groundwater, Sustainable Resource Management, Water and Wastewater Treatment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+    <div class="timeline">
+    <!-- EDIT your education details here -->
+    <div class="timeline-item animate-on-scroll">
+      <div class="timeline-date">Sept 2022 – Jun 2026</div>
+      <div class="timeline-title">BEng Environmental Engineering</div>
+      <div class="timeline-subtitle">University of Reading (UK) × NUIST (China) Sino-British Cooperation Programme</div>
+      <div class="timeline-detail">
+        <ul>
+          <li>Classification: <strong>First Class Honours (76.03)</strong></li>
+          <li>IELTS 6.5 | CET-4 &amp; CET-6 passed</li>
+          <li>Key coursework: Environmental Pollution, Techniques in Geography & Environmental Science, Environmental Soil, Analysing Environmental Data and Information Systems, Chemistry of the Earth & Environment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PUBLICATIONS ===== -->
+<section id="publications">
+  <span class="section-label">04 / Publications</span>
+  <h2>Publications</h2>
+  <!-- EDIT each publication: authors, title, venue, links -->
+  <div class="pub-item animate-on-scroll">
+    <div class="pub-authors">
+      Chen, Z.; Li, H.; <span class="me">Li, Z.</span>; Wang, X.; Guo, H.; Tang, Y.; Ouyang, M.; Luo, X.-S.*
+    </div>
+    <div class="pub-title">Goethite Promotes the Degradation of Polyethylene Microplastics (PE-MPs) in Soil</div>
+    <div class="pub-venue">Land Degradation &amp; Development, Dec 2025 · DOI: 10.1002/ldr.70394 · <strong>JCR Q2</strong></div>
+    <div class="pub-links">
+      <a href="https://onlinelibrary.wiley.com/doi/10.1002/ldr.70394" target="_blank"><i class="fa-solid fa-file-pdf"></i> DOI</a>
+    </div>
+  </div>
+
+  <div class="pub-item animate-on-scroll">
+    <div class="pub-authors">
+      Guo, H.; Chen, Z.; Luo, X.-S.*; <span class="me">Li, Z.</span>; Ma, B.; Tang, Y.; Li, P.; Lin, J.; Jiang, H.
+    </div>
+    <div class="pub-title">Effects of Mobilizing Agents on the Enhanced Phytoremediation of Cadmium-Contaminated Agricultural Soil by Pennisetum Sinese</div>
+    <div class="pub-venue">Journal of Agro-Environment Science, 43(11): 2575–2582, Nov 2024 · <strong>Peking University Core Journals</strong></div>
+    <div class="pub-links">
+      <a href="core.pdf" download><i class="fa-solid fa-file-pdf"></i> PDF</a>
+    </div>
+  </div>
+
+  <div class="pub-item animate-on-scroll">
+    <div class="pub-authors">
+      <span class="me">Li, Z.</span>
+    </div>
+    <div class="pub-title">An Investigation of Urban Heat Island Effect and Environmental Livability Based on Remote Sensing Methods: A Case Study of Nanjing</div>
+    <div class="pub-venue">Highlights in Science, Engineering and Technology, 108: 6–13, Aug 2024 · <strong>Sole Author</strong></div>
+    <div class="pub-links">
+      <a href="https://www.researchgate.net/publication/383209481_An_Investigation_of_Urban_Heat_Island_Effect_and_Environmental_Livability_based_on_Remote_Sensing_Methods"><i class="fa-solid fa-file-pdf"></i> DOI</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESEARCH EXPERIENCE ===== -->
+<section id="experience">
+  <span class="section-label">05 / Experience</span>
+  <h2>Research and Internship</h2>
+  <div class="timeline">
+    <!-- EDIT or add/remove timeline items for each experience -->
+
+    <!-- Research: Microplastics Degradation -->
+    <div class="timeline-item animate-on-scroll">
+      <div class="timeline-date">Jun 2024 – Nov 2025</div>
+      <div class="timeline-title">Soil Microplastic Degradation Mediated by Iron Minerals</div>
+      <div class="timeline-subtitle">Key Research Project</div>
+      <div class="timeline-detail">
+        <ul>
+          <li>Participated in controlled soil incubation experiments investigating the degradation and aging of polyethylene microplastics (PE-MPs) under goethite amendment</li>
+          <li>Conducted microplastic extraction and physicochemical characterization, focusing on surface oxidation and structural transformation using ATR-FTIR and SEM</li>
+          <li>Quantified microplastic degradation indicators and thermal stability changes using TGA, and examined associated variations in soil dissolved organic matter via EEM-PARAFAC analysis</li>
+          <li>Contributed to data processing and visualisation with SPSS, Matlab and Origin, supporting interpretation of mineral–microplastic interactions in soil systems</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Research: absoprtion -->
+    <div class="timeline-item animate-on-scroll">
+      <div class="timeline-date">Mar 2025 – Jun 2026</div>
+      <div class="timeline-title">Functional Magnetic Adsorbents for Phosphorus Removal</div>
+      <div class="timeline-subtitle">National Undergraduate Innovation &amp Research Training Program</div>
+      <div class="timeline-detail">
+        <ul>
+          <li>Contributed to the synthesis of Fe₃O₄-based magnetic chitosan composites functionalised with cerium and zirconium, and participated in material characterisation using FTIR, XRD and SEM</li>
+          <li>Assisted in batch adsorption experiments to evaluate the effects of pH, contact time and initial phosphate concentration, and supported data analysis using adsorption isotherm and kinetic models</li>
+          <li>Involved in regeneration and recyclability tests through multiple adsorption–desorption cycles, contributing to optimisation of elution conditions and improved material reusability</li>
+        </ul>
+      </div>
+    </div>
+
+  <!-- Research: HM -->
+    <div class="timeline-item animate-on-scroll">
+      <div class="timeline-date">Mar 2024 – Nov 2024</div>
+      <div class="timeline-title">Soil Remediation and Heavy Metal Contamination</div>
+      <div class="timeline-subtitle">Research Project</div>
+      <div class="timeline-detail">
+        <ul>
+          <li>Participated in field sampling and soil/plant sample preprocessing, including drying, grinding and weighing, and gained hands-on experience with DTPA extraction and heavy metal analysis workflows</li>
+          <li>Conducted data processing and visualisation of Cd concentration changes across treatments using Excel, SPSS and Origin, supporting comparative trend analysis of remediation performance</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Research: Remote Sensing -->
+    <div class="timeline-item animate-on-scroll">
+      <div class="timeline-date">Jan 2024 – Apr 2024</div>
+      <div class="timeline-title">Urban Heat Island and Environmental Monitoring via Remote Sensing</div>
+      <div class="timeline-subtitle">Independent literature-based research</div>
+      <div class="timeline-detail">
+        <ul>
+          <li>Conducted a structured review of studies on the urban heat island (UHI) effect, summarising key drivers including land use, surface materials, vegetation cover, and anthropogenic heat</li>
+          <li>Synthesised common research indicators and mitigation strategies in UHI literature, developing foundational skills in literature review and academic writing</li>
+        </ul>
+      </div>
+    </div>
+
+  <!-- Research: Biofilm -->
+    <div class="timeline-item animate-on-scroll">
+      <div class="timeline-date">Apr 2023 – Nov 2023</div>
+      <div class="timeline-title">Heavy Metal Stress Effects on Biofilm Reactors for Nitrogen Removal</div>
+      <div class="timeline-subtitle">National Undergraduate Innovation &amp Research Training Program</div>
+      <div class="timeline-detail">
+        <ul>
+          <li>Assisted in the operation of a lab-scale biofilm reactor under Cr(VI) and Cr(III) stress, supporting routine maintenance and monitoring of pH and temperature</li>
+          <li>Participated in water quality analysis using spectrophotometric methods for NH₄⁺-N, NO₃⁻-N and total nitrogen (TN)</li>
+          <li>Supported data organisation and comparative analysis of nitrogen removal performance under different chromium species</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Internship: Eco-Environment Monitoring Station -->
+    <div class="timeline-item animate-on-scroll">
+      <div class="timeline-date">Jun 2025 – Aug 2025</div>
+      <div class="timeline-title">Intern · Jiangyin Ecological Environment Monitoring Station</div>
+      <div class="timeline-subtitle">Wuxi, Jiangsu</div>
+      <div class="timeline-detail">
+        <ul>
+          <li>Conducted detection and analysis of water, gas, and soil samples</li>
+          <li>Operated COD analysers, flow injection analysers, GC-MS, ICP-MS, and ICP-AES for quantitative detection of VOCs, organic pollutants, and heavy metals</li>
+          <li>Studied to apply Python &amp; R for trend modelling, error identification, and visualisation of pollutant concentration data</li>
+          <li>Verified enterprise emission compliance against national standards</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Internship: Shuangliang New Energy -->
+    <div class="timeline-item animate-on-scroll">
+      <div class="timeline-date">Jan 2025 – Feb 2025</div>
+      <div class="timeline-title">Intern · Jiangsu Shuangliang New Energy Equipment Co., Ltd.</div>
+      <div class="timeline-subtitle">Changzhou, Jiangsu</div>
+      <div class="timeline-detail">
+        <ul>
+          <li>Inspected thermal systems in Changzhou Industrial Park; collected field operation data</li>
+          <li>Participated to built basic energy-efficiency analysis models to evaluate waste heat recovery compliance under low-load conditions; proposed optimisation recommendations</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Internship: Everbright Water -->
+    <div class="timeline-item animate-on-scroll">
+      <div class="timeline-date">Jun 2024 – Jul 2024</div>
+      <div class="timeline-title">Operator Intern · Everbright Water (Jiangyin) Limited</div>
+      <div class="timeline-subtitle">Jiangyin, Jiangsu</div>
+      <div class="timeline-detail">
+        <ul>
+          <li>Completed safety training across seven branch factories; familiarised with liquid ammonia tank protocols and safety equipment (5-point harness, gas masks)</li>
+          <li>Operated sludge level meters, cleaned secondary sedimentation tanks, maintained chemical dosing tanks (FeCl₃, PAC, NaClO)</li>
+          <li>Monitored COD, pH, and NH₃-N via central control system; gained systematic understanding of A²/O process and full wastewater treatment workflow</li>
+        </ul>
+      </div>
+    </div>
+</section> 
+
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <span class="section-label">06 / Projects</span>
+  <h2>Coursework Projects</h2>
+
+  <div class="projects-grid">
+
+    <!-- ========== Project 1 ========== -->
+    <div class="project-card animate-on-scroll" style="--i:0">
+        <img src="project1.jpg" alt="Project 1 screenshot">
+      <div class="project-card-body">
+        <h3>Assessment of Air Quality in Chinese Capital Cities</h3>
+        <p>
+ <li>Collected and organised ten-year air quality monitoring data (AQI, PM₂.₅, PM₁₀, SO₂, NO₂, O₃, CO) for major Chinese capital cities, constructing a city-level comparative dataset</li>
+ <li>Conducted temporal trend and spatial variation analysis of air pollution patterns, incorporating Moran’s I for regional comparison and visualising results using ArcMap and Origin. </li>
+</p>
+        <div class="project-tags">
+          <span>Air Quality</span>
+          <span>Spatial Analysis</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== Project 2 ========== -->
+    <div class="project-card animate-on-scroll" style="--i:1">
+      <img src="project2.jpg" alt="Project 2 screenshot">
+      <div class="project-card-body">
+        <h3>Climate Risk and Ecological Identification</h3>
+        <p> 
+<li>Analysed long-term climate trends and future risks in the Yungang mining district of Datong using historical climate records and CMIP6 (SSP2-4.5) projections, with a focus on temperature, precipitation and aridity (De Martonne Index)</li>
+ <li>Evaluated ecological restoration outcomes between 2000 and 2023 using Landsat remote sensing, NDVI and the InVEST Habitat Quality model, identifying a decoupling between surface greening and ecosystem functional decline under semi-arid conditions</li>
+</p>
+        <div class="project-tags">
+          <span>GIS & Remote Sensing</span>
+          <span>Spatial Modelling</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>   
+
+<!-- ===== AWARDS ===== -->
+<section id="awards">
+  <span class="section-label">07 / Awards</span>
+  <h2>Honours and Awards</h2>
+  <div class="awards-list">
+    <!-- EDIT: add, remove, or reorder awards -->
+ <div class="award-item animate-on-scroll" style="--i:0">
+      <div class="award-date">2026</div>
+      <div>
+        <div class="award-name">National Scholarship</div>
+        <div class="award-from">Ministry of Education of the P.R.C. (2024–2025 Academic Year)</div>
+      </div>
+    </div>
+    <div class="award-item animate-on-scroll" style="--i:1">
+      <div class="award-date">2026</div>
+      <div>
+        <div class="award-name">Outstanding Graduate Award</div>
+        <div class="award-from">NUIST</div>
+      </div>
+    </div>
+    <div class="award-item animate-on-scroll" style="--i:2">
+      <div class="award-date">2025</div>
+      <div>
+        <div class="award-name">Outstanding Student Award</div>
+        <div class="award-from">NUIST</div>
+      </div>
+    </div>
+ <div class="award-item animate-on-scroll" style="--i:3">
+      <div class="award-date">2025</div>
+      <div>
+        <div class="award-name">Outstanding Student Leader Award</div>
+        <div class="award-from">NUIST</div>
+      </div>
+    </div>
+    <div class="award-item animate-on-scroll" style="--i:4">
+      <div class="award-date">2024</div>
+      <div>
+        <div class="award-name">Outstanding Winner · National Practical Skill Competition</div>
+        <div class="award-from">4th National Competition for College Students in Agricultural Resource &amp; Environment</div>
+      </div>
+    </div>
+    <div class="award-item animate-on-scroll" style="--i:5">
+      <div class="award-date">2024</div>
+      <div>
+        <div class="award-name">First Prize · Environmental Protection Knowledge Competition</div>
+        <div class="award-from">2nd "Ecological Pioneer, Green Challenge" College Student Competition</div>
+      </div>
+    </div>
+    <div class="award-item animate-on-scroll" style="--i:6">
+      <div class="award-date">2023</div>
+      <div>
+        <div class="award-name">Second Prize (Thesis Category) · Jiangsu Provincial Innovation Competition</div>
+        <div class="award-from">5th "Maritime Affairs Connect" Water Supply &amp; Drainage Competition</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+  <span class="section-label">08 / Skills</span>
+  <h2>Skills</h2>
+  <div class="skills-section">
+    <!-- EDIT: add/remove skills in each category -->
+    <div class="skill-group animate-on-scroll">
+      <h3>Laboratory and Analysis</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">FTIR</span>
+        <span class="skill-tag">SEM</span>
+        <span class="skill-tag">ICP-MS</span>
+        <span class="skill-tag">GC-MS</span>
+        <span class="skill-tag">COD Analysis</span>
+        <span class="skill-tag">Spectrophotometry</span>
+        <span class="skill-tag">Zeta Potentiometry</span>
+      </div>
+    </div>
+    <div class="skill-group animate-on-scroll">
+      <h3>Software and Programming</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">ArcGIS</span>
+        <span class="skill-tag">ENVI</span>
+        <span class="skill-tag">SPSS</span>
+        <span class="skill-tag">Origin Pro</span>
+        <span class="skill-tag">MATLAB</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">R</span>
+        <span class="skill-tag">MS Office</span>
+      </div>
+    </div>
+    <div class="skill-group animate-on-scroll">
+      <h3>Languages and Other</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">English (IELTS 6.5)</span>
+        <span class="skill-tag">Saxophone (Grade 9, Central Conservatory of Music)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Li Ziyan · PhD Applicant in Environmental Engineering
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 120;
+    if (scrollY >= top) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+
+</body>
+</html>
